@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#FFFEFA"/><stop offset="1" stop-color="#F2E5D4"/>
+    </linearGradient>
+    <linearGradient id="copper" x2="0" y2="1">
+      <stop stop-color="#E39450"/><stop offset="1" stop-color="#B95D25"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#paper)" stroke="#D9CCBA" stroke-width="2" d="M256 44C355 44 404 44 436 76C468 108 468 157 468 256S468 404 436 436S355 468 256 468S108 468 76 436S44 355 44 256S44 108 76 76S157 44 256 44Z"/>
+  <path fill="#F4E2D1" d="M143 131H369V381H143Z"/>
+  <path fill="#C4AD91" d="M74 230H86V282H74ZM99 192H111V320H99ZM401 217H413V295H401ZM426 166H438V346H426Z"/>
+  <path fill="url(#copper)" fill-rule="evenodd" d="M126 126H386V386H126ZM159 138V374H353V138Z"/>
+  <path fill="#FFFEFA" d="M139 227H146V285H139ZM366 227H373V285H366Z"/>
+  <path fill="#392E21" d="M188 214H209V298H188ZM226 180H247V332H226ZM265 205H286V307H265ZM303 234H324V278H303Z"/>
+</svg>

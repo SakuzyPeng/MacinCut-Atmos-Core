@@ -1,0 +1,38 @@
+name: Build and verify MacinCut
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            triple: aarch64-apple-darwin
+          - os: windows-2025
+            triple: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04
+            triple: x86_64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '14.0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Select Rust toolchain
+        run: rustup toolchain install 1.98.0 --profile minimal --component rustfmt,clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace --release
+      - name: Build native libraries and run all container round trips from a staged CLI
+        run: python -B scripts/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macincut-${{ matrix.triple }}
+          path: dist/*.zip*
+          if-no-files-found: error

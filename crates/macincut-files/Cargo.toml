@@ -1,0 +1,13 @@
+[package]
+name = "macincut-files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+macincut-core.workspace = true
+macincut-gpac.workspace = true
+same-file = "1"
+tempfile.workspace = true

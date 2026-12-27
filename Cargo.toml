@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["crates/macincut-core", "crates/macincut-gpac", "crates/macincut-cli", "crates/macincut-files", "crates/macincut-gui"]
+default-members = ["crates/macincut-cli", "crates/macincut-core", "crates/macincut-gpac", "crates/macincut-files"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+
+[workspace.dependencies]
+macincut-files = { path = "crates/macincut-files" }
+macincut-core = { path = "crates/macincut-core" }
+macincut-gpac = { path = "crates/macincut-gpac" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+sha2 = "0.10"
+tempfile = "3"

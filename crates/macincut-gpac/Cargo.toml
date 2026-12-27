@@ -1,0 +1,11 @@
+[package]
+name = "macincut-gpac"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Optional dynamic configuration provider for MacinCut raw streams"
+
+[dependencies]
+macincut-core.workspace = true
+libloading = "0.8"

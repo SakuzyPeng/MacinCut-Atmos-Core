@@ -1,0 +1,24 @@
+[package]
+name = "macincut-gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# The AC-4 decoder needs generated ETSI tables. Stream-copy editing never does.
+ac4-waveform = ["dep:macindecode-ac4-scene"]
+
+[dependencies]
+macincut-core.workspace = true
+macincut-files.workspace = true
+eframe = { version = "=0.36.1", default-features = false, features = ["accesskit", "default_fonts", "wgpu", "wayland", "x11"] }
+rfd = { version = "=0.17.2", default-features = false, features = ["common-controls-v6", "wayland", "xdg-portal"] }
+opener = { version = "=0.9.0", features = ["reveal"] }
+sys-locale = "0.3"
+openjoc-eac3 = { git = "https://github.com/SakuzyPeng/OpenJOC.git", rev = "0b94c5e5e9e053edc4097e75f0deb4861bdae36d", default-features = false }
+macindecode-ac4-scene = { git = "https://github.com/SakuzyPeng/MacinDecode-AC4-Core.git", rev = "21c6b3b56dcb098f4b48ac8f752326087d8ad324", features = ["audio-decode"], optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true

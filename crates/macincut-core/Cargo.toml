@@ -1,0 +1,21 @@
+[package]
+name = "macincut-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# src/binding.rs is copied from OpenJOC under Apache-2.0, see THIRD_PARTY.md.
+license = "MIT AND Apache-2.0"
+description = "Sample timeline planning and bitstream-preserving AC-4 and E-AC-3 cuts"
+
+[dependencies]
+serde.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+macindecode-ac4-bitstream = { git = "https://github.com/SakuzyPeng/MacinDecode-AC4-Core.git", rev = "21c6b3b56dcb098f4b48ac8f752326087d8ad324" }
+macindecode-ac4-mp4 = { git = "https://github.com/SakuzyPeng/MacinDecode-AC4-Core.git", rev = "21c6b3b56dcb098f4b48ac8f752326087d8ad324", features = ["std"] }
+openjoc-container = { git = "https://github.com/SakuzyPeng/OpenJOC.git", rev = "0b94c5e5e9e053edc4097e75f0deb4861bdae36d", default-features = false }
+openjoc-eac3 = { git = "https://github.com/SakuzyPeng/OpenJOC.git", rev = "0b94c5e5e9e053edc4097e75f0deb4861bdae36d", default-features = false }
+openjoc-emdf = { git = "https://github.com/SakuzyPeng/OpenJOC.git", rev = "0b94c5e5e9e053edc4097e75f0deb4861bdae36d", default-features = false }
+openjoc-joc = { git = "https://github.com/SakuzyPeng/OpenJOC.git", rev = "0b94c5e5e9e053edc4097e75f0deb4861bdae36d", default-features = false }
+openjoc-oamd = { git = "https://github.com/SakuzyPeng/OpenJOC.git", rev = "0b94c5e5e9e053edc4097e75f0deb4861bdae36d", default-features = false }
+openjoc-scene = { git = "https://github.com/SakuzyPeng/OpenJOC.git", rev = "0b94c5e5e9e053edc4097e75f0deb4861bdae36d", default-features = false }
